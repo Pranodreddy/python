@@ -1,0 +1,162 @@
+Here is your **Day-by-Day Actionable Execution Plan** tailored specifically for your **Windows + VS Code + Devin Desktop** setup, taking you from zero Python/AI knowledge to a production-ready **Forward Deployed Engineer (FDE) & Enterprise AI Systems Architect**.
+
+This blueprint operationalizes the **4-Stage / 14-Week Beginner-to-Expert Plan** into daily 60–90 minute blocks (with 3-hour weekend sprints), paired directly with **official documentation**, **Udemy/Coursera courses**, and your **Google AI Plus** workflow.
+
+---
+
+### Curated Core Learning Resources (Keep These Bookmarked)
+
+Instead of scattered tutorials, anchor your learning to these primary courses and official docs:
+
+* **All-in-One FDE Video Course (Udemy):** [Forward Deployed Engineer (FDE) Crash Course (Udemy)](https://www.udemy.com/course/forward-deployed-engineer-crash-course/) — Covers Python, FastAPI, RAG, LangGraph, MCP, Docker, and FDE client discovery in one structured track.
+* **Production LLMOps & Governance (Coursera):** [MLOps and LLMOps: Deploying and Scaling AI in Production (Coursera)](https://www.coursera.org/learn/mlops-and-llmops-deploying-and-scaling-ai-in-production) — Focuses on CI/CD for AI, LLM-as-a-Judge evals, observability, and cost/latency optimization.
+* **Official Documentation (Load these into Google NotebookLM):**
+* [Python Official Tutorial](https://docs.python.org/3/tutorial/)
+* [FastAPI Official Documentation](https://fastapi.tiangolo.com/)
+* [Pydantic V2 Documentation](https://www.google.com/search?q=https://docs.pydantic.dev/latest/)
+* [Model Context Protocol (MCP) Official Docs](https://modelcontextprotocol.io/)
+* [LangGraph Official Documentation](https://langchain-ai.github.io/langgraph/)
+* [PostgreSQL + pgvector Documentation](https://github.com/pgvector/pgvector)
+
+
+
+---
+
+### Stage 1: Python Foundations & Production REST APIs (Days 1–21)
+
+**Goal:** Move from zero Python to building a validated, secure, async REST API service in VS Code on Windows.
+
+#### Week 1: Python Fundamentals & Data Structures (The JSON Layer)
+
+* **Day 1:** Set up Windows workspace (`C:\Projects\fde-master`), create `.venv` in VS Code, and master variables, type hints (`str`, `int`, `float`, `bool`), and f-strings.
+* **Day 2:** Master Python **Lists** and **Dictionaries** (nested JSON structures), safe key lookups (`.get()`), and list comprehensions. *(Study: Python Docs Sections 3 & 5)*.
+* **Day 3:** Functions, default arguments, `*args`/`**kwargs`, modular imports across files (`app/utils.py`), and `try/except` error handling.
+* **Day 4:** Object-Oriented Python basics (`class`, `__init__`, `Enum`) and **Pydantic `BaseModel**`—writing strict data validation contracts.
+* **Day 5:** Working with environment variables (`python-dotenv`), reading/writing JSON/CSV files, and structured Python `logging` (replacing `print()`).
+* **Days 6–7 (Weekend Build):** Build a CLI **Log Parser & Validator** in VS Code that reads a messy banking service log JSON file, validates records using Pydantic, catches malformed entries without crashing, and outputs a clean summary report. Use **Devin Review** on your GitHub PR to check edge cases.
+
+#### Week 2: FastAPI & Synchronous/Async HTTP Services
+
+* **Day 8:** HTTP fundamentals (GET, POST, PUT, status codes `200`, `201`, `401`, `422`, `429`, `503`) and running your first **FastAPI** server with `uvicorn --reload`.
+* **Day 9:** Path parameters, query parameters, request bodies with Pydantic models, and testing endpoints using Swagger UI (`/docs`) and VS Code **REST Client**.
+* **Day 10:** FastAPI Dependency Injection (`Depends`)—implementing `X-API-Key` header authentication and role checks.
+* **Day 11:** Understanding `async def` vs `def`, Python's event loop, and making outbound async API calls using `httpx.AsyncClient`.
+* **Day 12:** Resilience patterns—implementing strict timeouts, **idempotency keys** (preventing duplicate processing on webhook retries), and exponential backoff retries (`tenacity` library).
+* **Days 13–14 (Weekend Build):** Build **Service 1: Resilient Incident Ingestion Gateway** (`POST /api/v1/incidents/ingest`) with API-key auth, Pydantic schema validation, idempotency check, and simulated downstream retry logic.
+
+#### Week 3: Automated Testing & Containerization
+
+* **Day 15:** Introduction to `pytest`—writing unit tests for your Pydantic schemas and business logic in VS Code.
+* **Day 16:** Testing FastAPI endpoints using `TestClient` / `AsyncClient` and mocking external API failures (`429 Rate Limit`, `503 Timeout`) with `respx` or `unittest.mock`.
+* **Day 17:** Writing a multi-stage `Dockerfile` for your FastAPI service (applying your existing container security and slim-image best practices).
+* **Day 18:** Running multi-container local stacks with `docker-compose.yml` on Windows (FastAPI + Redis for idempotency storage).
+* **Day 19:** GitHub Actions CI pipeline—automatically running `ruff` (linter) and `pytest` on every push.
+* **Days 20–21 (Weekend Milestone):** Containerize Service 1, wire Redis for real idempotency persistence, verify 90%+ test coverage with `pytest`, and push to your `enterprise-ai-ops-platform` GitHub repo.
+
+---
+
+### Stage 2: Enterprise Data, SQL & LLM API Integration (Days 22–42)
+
+**Goal:** Connect Python services to PostgreSQL, master structured LLM outputs, and control token costs.
+
+#### Week 4: PostgreSQL & Async Database Engineering
+
+* **Day 22:** Spin up PostgreSQL 16 (with `pgvector` image) via Docker Compose and connect using the VS Code PostgreSQL extension.
+* **Day 23:** SQL essentials for FDEs—relational table design, indexes, foreign keys, CTEs, and JSONB columns for semi-structured audit logs.
+* **Day 24:** Connecting FastAPI to PostgreSQL asynchronously using `SQLAlchemy 2.0 (async)` + `asyncpg` and managing schema migrations with `Alembic`.
+* **Day 25:** Writing CRUD repositories and transactional rollbacks so partial failures never corrupt database state.
+* **Day 26:** Audit logging—recording every API request, user ID, timestamp, and payload hash into an immutable Postgres audit table.
+* **Days 27–28 (Weekend Build):** Upgrade Service 1 to persist every validated incident and audit trail into PostgreSQL with Alembic migrations.
+
+#### Week 5: LLM Fundamentals, Prompt Engineering & Structured Outputs
+
+* **Day 29:** LLM mechanics for engineers—tokens, context windows, temperature, system vs. user prompts, and latency (TTFT vs. total generation time). *(Load OpenAI/Gemini/Anthropic API docs into NotebookLM)*.
+* **Day 30:** Calling LLM APIs asynchronously via SDKs (`openai` / `google-genai` / `anthropic`) with strict timeouts and fallback models.
+* **Day 31:** **Structured Outputs**—forcing LLMs to return guaranteed JSON matching a **Pydantic schema** (root cause, severity score, affected component, confidence).
+* **Day 32:** Prompt engineering for enterprise reliability—few-shot examples, chain-of-thought reasoning tags, and eliminating conversational filler.
+* **Day 33:** Token accounting & FinOps—calculating input/output token costs per request and logging cost metrics to PostgreSQL.
+* **Days 34–35 (Weekend Build):** Build **Service 2: AI Incident Triage Engine**—takes raw logs from Service 1, calls an LLM with Structured Outputs to classify root cause and severity, and records token cost and latency per ticket.
+
+---
+
+### Stage 3: Production RAG, Agentic Workflows & MCP (Days 43–70)
+
+**Goal:** Build grounded enterprise knowledge retrieval, custom Model Context Protocol (MCP) tools, and stateful agents.
+
+#### Week 6: Document Ingestion & Vector Embeddings
+
+* **Day 36:** How vector embeddings work—converting text into high-dimensional vectors and measuring cosine similarity.
+* **Day 37:** Parsing enterprise documents—extracting clean text and tables from PDF runbooks, Markdown SOPs, and postmortems (`pypdf` / `Docling` / `Unstructured`).
+* **Day 38:** Chunking strategies—fixed-size vs. recursive character vs. markdown-header semantic chunking (and why bad chunking breaks RAG).
+* **Day 39:** Enabling `CREATE EXTENSION vector;` in PostgreSQL and storing embeddings with `HNSW` indexes in `pgvector`.
+* **Day 40:** Metadata filtering—enforcing **RBAC at the retrieval layer** (e.g., ensuring an engineer only retrieves runbooks for their authorized banking division).
+* **Days 41–42 (Weekend Build):** Build an ingestion pipeline that parses 15+ banking DevOps runbooks/SOPs, chunks them with metadata tags, and stores embeddings in `pgvector`.
+
+#### Week 7: Hybrid RAG & Citation Grounding
+
+* **Day 43:** Why pure vector search fails on error codes/IDs—implementing **Hybrid Search** (combining `pgvector` dense search + PostgreSQL `tsvector` BM25 keyword search using Reciprocal Rank Fusion).
+* **Day 44:** Adding a **Reranker** (Cross-Encoder or Cohere/BGE reranker) to score top-20 retrieved chunks down to the top-5 most accurate passages.
+* **Day 45:** Citation grounding—instructing the LLM to cite exact `[Document Name, Section]` references and refuse to answer (`"Insufficient context"`) when evidence is missing.
+* **Day 46:** Query rewriting & decomposition—turning vague user questions into targeted search queries before hitting the database.
+* **Day 47:** Semantic caching—using Redis/Postgres to cache repeated similar questions so latency drops from 3 seconds to 50ms at $0 LLM cost.
+* **Days 48–49 (Weekend Build):** Expose `POST /api/v1/knowledge/query`—a Hybrid RAG endpoint that answers operational questions strictly from your runbooks with inline source citations.
+
+#### Week 8: Model Context Protocol (MCP) Servers
+
+* **Day 50:** **MCP Architecture**—understanding Hosts, Clients, Servers, Tools, Resources, and Prompts via the official MCP specification.
+* **Day 51:** Setting up the official `mcp` Python SDK (`FastMCP`) in VS Code.
+* **Day 52:** Building read-only MCP Tools—exposing safe database queries and simulated OpenShift pod status/log checks to an AI client.
+* **Day 53:** Building write/action MCP Tools with strict parameter validation and read-only vs. mutating permission scopes.
+* **Day 54:** Connecting and testing your custom MCP server inside **VS Code / Devin Desktop** and inspecting JSON-RPC tool calls.
+* **Days 55–56 (Weekend Build):** Build a **Banking Ops MCP Server** with 4 tools: `get_incident_details`, `search_runbooks`, `check_deployment_status`, and `draft_rollback_pr`.
+
+#### Week 9: Stateful Agentic Workflows (`LangGraph`)
+
+* **Day 57:** Single LLM call vs. Agentic Loop—understanding state machines, nodes, edges, and conditional routing in `LangGraph`.
+* **Day 58:** Building a multi-step triage agent that plans, calls your MCP tools, inspects results, and decides whether to gather more logs.
+* **Day 59:** **Human-in-the-Loop (HITL)**—using `LangGraph` `interrupt()` and checkpointing (PostgresSaver) so the agent pauses and waits for human approval before proposing any production change.
+* **Day 60:** Guardrails against infinite loops—setting max recursion limits, tool-call budgets, and graceful fallback responses.
+* **Day 61:** Multi-agent handoffs—splitting a Triage Agent (diagnostics) from a Compliance Reviewer Agent (policy verification).
+* **Days 62–63 (Weekend Build):** Wire your `LangGraph` agent to your MCP Server and Hybrid RAG engine with a human-approval checkpoint before generating a remediation plan.
+
+---
+
+### Stage 4: LLMOps, Security, Architecture & FDE Readiness (Days 71–98)
+
+**Goal:** Harden your system with automated evaluations, security guardrails, OpenShift deployment manifests, and FDE consulting artifacts.
+
+#### Week 10: Automated AI Evaluations (Evals) & Observability
+
+* **Day 64:** Why "vibe checking" fails in banking—defining golden datasets (50 question/context/expected-answer pairs).
+* **Day 65:** Implementing automated RAG & Agent evals using **DeepEval** or **RAGAS** (measuring *Faithfulness*, *Answer Relevancy*, and *Tool Call Accuracy*).
+* **Day 66:** Tracing multi-step agent executions with **Langfuse** (self-hosted via Docker) or **OpenTelemetry**—inspecting every prompt, latency spike, and token cost.
+* **Day 67:** Prompt versioning & progressive rollouts—storing prompts in Git/YAML and using feature flags to A/B test prompt v1 vs. v2 safely.
+* **Day 68:** Adding a CI/CD quality gate—blocking Pull Requests automatically if evaluation scores drop below 85%.
+* **Days 69–70 (Weekend Build):** Add a `tests/evals/` suite and local Langfuse tracing to your repository, wired into GitHub Actions.
+
+#### Week 11: Enterprise AI Security & FinOps
+
+* **Day 71:** **OWASP Top 10 for LLMs**—understanding direct/indirect prompt injection, insecure output handling, and sensitive data disclosure.
+* **Day 72:** Implementing input/output guardrails—PII redaction (`Microsoft Presidio` or regex/NER) before sending logs to external LLMs.
+* **Day 73:** Model routing & FinOps—routing simple classification tasks to small, cheap models (`GPT-4o-mini` / `Gemini Flash` / local `Ollama`) and complex root-cause reasoning to frontier models.
+* **Day 74:** Container hardening & Kubernetes/OpenShift manifests (`Deployment`, `Service`, `ConfigMap`, `Secret`, readiness/liveness probes).
+* **Day 75:** Writing a Day-2 Production Runbook—what on-call engineers do when the LLM provider goes down, latency spikes, or vector search degrades.
+* **Days 76–77 (Weekend Build):** Add PII scrubbing, model cost-routing, and complete Kubernetes/OpenShift deployment manifests to your repo.
+
+#### Week 12–14: System Architecture, FDE Field Skills & Resume Launch
+
+* **Days 78–80:** Write a formal **Architecture Decision Record (ADR)** in your repo explaining your database (`pgvector` vs dedicated vector DB), retrieval, security, and cost trade-offs.
+* **Days 81–84:** Draw C4 System Context and Container architecture diagrams (using Mermaid.js in your `README.md`) so any recruiter or hiring manager understands your system in 30 seconds.
+* **Days 85–88 (FDE Discovery Drills):** Use **Gemini Live** (15 mins/day) to practice live client discovery sessions—scoping vague enterprise problems into a 2-week MVP without overpromising.
+* **Days 89–92 (Debugging Drills):** Use **Devin** to inject 3 hidden bugs (async race condition, broken RBAC filter, infinite agent loop) into a practice branch, then time yourself diagnosing and fixing them.
+* **Days 93–98 (Resume & Interview Defense):** Overhaul your resume to bridge your **12 years of investment banking DevOps/OpenShift governance** with your **Enterprise AI Ops & FDE Capstone**, and practice your 5-minute executive architecture walkthrough.
+
+---
+
+### How to Execute This Starting Today (Your Daily Routine)
+
+1. **Before coding (15 mins):** Read the day's official doc page (or load it into **NotebookLM** on Google AI Plus to ask clarifying questions).
+2. **Hands-on build (45–60 mins):** Write the code yourself in **VS Code** on Windows. Keep **Gemini Canvas** open in your browser whenever you need a step-by-step explanation of an async error or SQL query.
+3. **Code review (10 mins):** Commit your daily progress to GitHub and use **Devin Review** or **Devin Desktop** to critique your code quality and generate extra unit test cases.
+
+For a clear visual walkthrough of how Forward Deployed Engineers connect Python, FastAPI, RAG, and MCP servers into real enterprise workflows, watch this [Forward Deployed Engineering Full Course](https://www.youtube.com/watch?v=kBM5UXRbo3U). It aligns directly with the Stage 1–3 architecture you are building over the next 10 weeks.
