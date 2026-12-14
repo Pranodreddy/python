@@ -8,6 +8,9 @@ This blueprint operationalizes the **4-Stage / 14-Week Beginner-to-Expert Plan**
 
 Instead of scattered tutorials, anchor your learning to these primary courses and official docs:
 
+For a clear visual walkthrough of how Forward Deployed Engineers connect Python, FastAPI, RAG, and MCP servers into real enterprise workflows, watch this [Forward Deployed Engineering Full Course]
+(https://www.youtube.com/watch?v=kBM5UXRbo3U). It aligns directly with the Stage 1–3 architecture you are building over the next 10 weeks.
+
 * **All-in-One FDE Video Course (Udemy):** [Forward Deployed Engineer (FDE) Crash Course (Udemy)](https://www.udemy.com/course/forward-deployed-engineer-crash-course/) — Covers Python, FastAPI, RAG, LangGraph, MCP, Docker, and FDE client discovery in one structured track.
 * **Production LLMOps & Governance (Coursera):** [MLOps and LLMOps: Deploying and Scaling AI in Production (Coursera)](https://www.coursera.org/learn/mlops-and-llmops-deploying-and-scaling-ai-in-production) — Focuses on CI/CD for AI, LLM-as-a-Judge evals, observability, and cost/latency optimization.
 * **Official Documentation (Load these into Google NotebookLM):**
